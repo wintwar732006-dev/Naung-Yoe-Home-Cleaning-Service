@@ -69,6 +69,22 @@ function Booking(){
         }, 
     ]
 
+    const statusStyle = {
+        Pending: {
+            text: "text-[#b45309]", 
+        },
+        Confirmed: {
+            text: "text-[#047870]",
+        },
+        Completed: {
+            text: "text-[#1d4ed8]",
+        },
+        Cancelled: {
+            text: "text-[#6b7280]"
+        }
+
+    }
+
     const filteredBookings = selectedStatus === "All" ? sampleDatas : sampleDatas.filter((item) => item.status === selectedStatus); 
 
     return(
@@ -118,11 +134,16 @@ function Booking(){
             </div>
 
         <div>
-           {filteredBookings.map((data) => (
+           {filteredBookings.map((data) => {
+
+           
+           const currentStyle = statusStyle[data.status] || ""; 
+           
+           return (
             <div className="px-5 py-4 border border-[#efefef] mt-3 rounded-lg shadow-sm mx-5">
-                   <div>
-                        <p>{data.id}</p>
-                        <h6>{data.status}</h6>
+                   <div className="flex gap-2">
+                        <p className="font-bold text-[0.8rem] font-mono text-gray-700">{data.id}</p>
+                        <h6 className={currentStyle.text}>{data.status}</h6>
                         <h5>{data.hours}•{data.total}</h5>
                    </div>
 
@@ -142,7 +163,8 @@ function Booking(){
                         Note: {data.note}
                      </p>
             </div>
-           ))}
+           ); 
+        })}
         </div>
 
         </div>
