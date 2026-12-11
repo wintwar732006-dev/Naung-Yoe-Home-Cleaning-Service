@@ -1,0 +1,7 @@
+@import 'tailwindcss'; 
+@custom-variant hover (&:hover); 
+
+@theme{
+  --color-main: #960a09; 
+  --color-button: #c11d1c; 
+}
