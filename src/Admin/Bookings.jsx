@@ -71,16 +71,17 @@ function Booking(){
 
     const statusStyle = {
         Pending: {
-            text: "text-[#b45309]", 
+            text: "text-[#b45309], px-4, font-bold, text-[0.8rem], w-[6rem],  border border-[#b45309] rounded-lg bg-[#b45309]/30",
+            
         },
         Confirmed: {
-            text: "text-[#047870]",
+            text: "text-[#47870], font-bold, text-[0.9rem] border border-[#47870] rounded-lg bg-[#47870]/30",
         },
         Completed: {
-            text: "text-[#1d4ed8]",
+            text: "text-[#1d4ed8], font-bold, text-[0.9rem] border border-[#1d4ed8] rounded-lg bg-[#1d4ed8]/30",
         },
         Cancelled: {
-            text: "text-[#6b7280]"
+            text: "text-[#6b7280], font-bold, text-[0.9rem] border border-[#6b7280] rounded-lg bg-[#6b7280]/30",
         }
 
     }
@@ -140,26 +141,26 @@ function Booking(){
            const currentStyle = statusStyle[data.status] || ""; 
            
            return (
-            <div className="px-5 py-4 border border-[#efefef] mt-3 rounded-lg shadow-sm mx-5">
+            <div className="px-5 py-4 gap-2 border border-[#efefef] mt-3 rounded-lg shadow-sm mx-5">
                    <div className="flex gap-2">
                         <p className="font-bold text-[0.8rem] font-mono text-gray-700">{data.id}</p>
                         <h6 className={currentStyle.text}>{data.status}</h6>
-                        <h5>{data.hours}•{data.total}</h5>
+                        <h5 className="font-bold text-[0.8rem] text-[#8b1328]">{data.hours}•{data.total}</h5>
                    </div>
 
-                   <div>
-                       <h1>{data.name}•{data.date}</h1>
-                       <h2>{data.time}</h2>
+                   <div className="flex  gap-3">
+                       <h1 className="font-bold text-black text-[1.1rem] font-sans">{data.cleaner}</h1>
+                       <h2 className="text-[1.1rem] text-gray-500 font-normal">•{data.date}{data.time}</h2>
 
                     </div>
 
-                     <div>
-                        <p>{data.customer}</p>
-                        <p>{data.phone}---{data.address},{data.township}</p>
+                     <div className="flex gap-3">
+                        <p className="font-medium text-gray-500 text-[0.79rem]">{data.customer}</p>
+                        <p className="text-[0.85rem] text-gray-500 font-normal">{data.phone}---{data.address},{data.township}</p>
 
                      </div>
 
-                     <p>
+                     <p className="italic mt-3 font-gray-500 text-[0.8rem] font-bold">
                         Note: {data.note}
                      </p>
             </div>

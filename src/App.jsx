@@ -10,6 +10,7 @@ import Footer from './Components/footer.jsx';
 import Text from './Components/test.jsx'; 
 import Adminhead from  './Admin/AdminHead.jsx'; 
 import Bookings from './Admin/Bookings.jsx'; 
+import CleanerControl from "./Admin/CleanerControl.jsx";
 
 function PageContainer({children}){
   return <div className="px-5">{children}</div>
@@ -24,6 +25,7 @@ function App(){
 
   <Adminhead/>
   <Bookings />
+  <CleanerControl/>
 
   
 
