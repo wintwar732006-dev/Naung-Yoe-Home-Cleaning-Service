@@ -3,11 +3,15 @@ import Lock from '../assets/icons/lock.png';
 import Booking from '../assets/icons/booking.png'; 
 import Person from '../assets/icons/user.png'; 
 import Setting from '../assets/icons/setting.png'; 
+import Bookingss from './Bookings.jsx'; 
+import CleanerControl  from "./CleanerControl.jsx";
+import TelegramSection  from "./Telegram.jsx";
 
 function Adminhead(){
     const [ active, setActive ] = useState("Bookings")
     return(
-        <div className="mx-4 my-5 flex flex-col md:flex-row md:justify-between">
+        <div>
+            <div className="mx-4 my-5 flex flex-col md:flex-row md:justify-between">
              
              <div>
                 <div className="flex gap-1 items-center">
@@ -37,6 +41,15 @@ function Adminhead(){
              </div>
 
         </div>
+
+         <div>
+              <div>{active === "Bookings" && <Bookingss/>}</div>
+              <div>{active === "cleaners" && <CleanerControl/>}</div>
+              <div>{active === "telegram" && <TelegramSection/>}</div>
+
+             </div>
+        </div>
+
     )
 }
 

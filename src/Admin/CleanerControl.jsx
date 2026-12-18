@@ -162,7 +162,7 @@ function CleanerControl() {
                         </div>  {/* input section end */}
 
                          <div className="flex justify-end my-5 gap-3 items-center"> {/*button start */}
-                         <button className="font-medium text-[0.8rem] text-gray-700 px-3 py-1 border border-[#000000]/30 rounded-lg">
+                         <button className="font-medium text-[0.8rem] text-gray-700 px-3 py-1 border border-[#000000]/30 rounded-lg" onClick={() => setEdit(!edit)}>
                           Cancel
                         </button>
 

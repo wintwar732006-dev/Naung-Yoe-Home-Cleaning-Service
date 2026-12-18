@@ -1,6 +1,6 @@
 import React, { useState } from "react"; 
 
-function Booking(){
+function Bookingss(){
 
     const [ all, setAll ] = useState(0); 
     const [ pending, setPending ] = useState(0); 
@@ -172,4 +172,4 @@ function Booking(){
     )
 }
 
-export default Booking
+export default Bookingss
