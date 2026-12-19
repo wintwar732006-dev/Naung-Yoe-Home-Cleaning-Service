@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 function Navbar() {
   const [isDropDown, setIsDropDown] = useState(false);
   const [isEng, setIsEng] = useState(true);
+  const [ isLogin, setIsLogin ] = useState(false); 
 
   const navLinks = [
     { name: "Services", href: "#services" },
@@ -53,9 +54,9 @@ function Navbar() {
             <span>{isEng ? "Eng" : "MM"}</span>
           </button>
 
-          <button className="rounded-sm py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium">
-            <Link to="/cleaner">
-            Login/Register
+          <button className="rounded-sm py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium" onClick={() => setIsLogin(!isLogin)}>
+            <Link to="">
+            {isLogin ? "Login/Register" : "Logout"}
             </Link>
           </button>
         </div>
