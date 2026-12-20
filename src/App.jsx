@@ -10,11 +10,29 @@ import Footer from "./Components/footer.jsx";
 import Text from "./Components/test.jsx";
 import Adminhead from "./Admin/AdminHead.jsx";
 
+import { useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom"; 
+
 function PageContainer({ children }) {
   return <div className="px-5">{children}</div>;
 }
 
 function UserSite() {
+
+  const { pathname, hash } = useLocation(); 
+
+  useLayoutEffect(() => {
+    if(!hash){
+      window.scrollTo({top: 0, behavior: "smooth"}); 
+      return; 
+    }
+    const targetId = hash.replace("#", ""); 
+    const el = document.getElementById(targetId); 
+    if(el){
+      el.scrollIntoView({behavior: "smooth"}); 
+    }
+  }, [pathname, hash]); 
+
   return (
     <>
       <Navbar />
@@ -44,10 +62,24 @@ function App() {
           index
           element={
             <PageContainer>
-              <Home />
-              <Services />
-              <Hours />
-              <Order />
+              
+              <section id="home" className="scroll-mt-20">
+                 <Home />
+              </section>
+
+               <section id="services" className="scroll-mt-20">
+                <Services />
+               </section>
+
+              <section id="hours" className="scroll-mt-20">
+                <Hours />
+              </section>
+              
+              
+              <section id="booking" className="scroll-mt-20">
+                <Order/>
+              </section>
+
             </PageContainer>
           }
         />

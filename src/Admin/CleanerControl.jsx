@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { defaultCleanersData } from "../Data/cleanerData.jsx";
 import Plus from "../assets/icons/plus.png";
 import Cancel from "../assets/icons/cancel.png";
@@ -9,6 +9,17 @@ function CleanerControl() {
   const [addCleaner, setAddCleaner] = useState(false);
   const [pausedSlots, setPausedSlots] = useState({});
   const [ edit, setEdit ] = useState(null); 
+
+  const [ photo , setPhoto ] = useState(null); 
+  const [ preview, setPreview ] = useState(""); 
+
+  function onPick(e){
+    const file = e.target.files[0]; 
+    if(!file) return; 
+    if(preview) URL.revokeObjectURL(preview); 
+    setPhoto(file); 
+    setPreview(URL.createObjectURL(file)); 
+  }
 
   const toggleSlotActive = (slotKey) => {
     setPausedSlots((prev) => ({
@@ -33,7 +44,7 @@ function CleanerControl() {
 
         {addCleaner && (
           <div className="fixed inset-0 z-50 bg-black/50 flex flex-col justify-center items-center mx-0 w-full">
-            <div className="p-5 bg-white rounded-xl w-[90%] md:w-[70%]">
+            <div className="p-5 bg-white rounded-xl w-[90%] md:w-[70%] h-125 overflow-scroll">
               <div className="flex justify-between items-center">
                 <h1 className="font-bold text-black text-[1.1rem]">
                   Add New Cleaner
@@ -66,9 +77,10 @@ function CleanerControl() {
                   <input
                     className="border border-[#efefef] p-3 rounded-xl w-full mt-2"
                     type="file"
-                    accept="image/*"
+                    accept="image/*" onChange={onPick}
                   />
-                </div>
+                            {  preview && <img src={preview} alt="employee photo " width={120} className="block m-10"/>}
+                            {photo && <p>{photo.name} - {Math.round(photo.size/2048)}KB</p>}                </div>
 
                 <div className="mt-5 flex flex-col">
                   <label className="font-bold text-gray-700 text-[0.8rem]">
@@ -86,7 +98,8 @@ function CleanerControl() {
                 <button
                   type="button"
                   onClick={() => setAddCleaner(false)}
-                  className="font-bold text-gray-800 text-[0.8rem] p-2 rounded-lg border border-[#d7d7d7]"
+                  className="font-bold text-gray-800 text-[0.8rem] p-2 rounded-lg border border-[#d7d7d7] cursor-pointer
+                 "
                 >
                   Cancel
                 </button>
@@ -132,10 +145,10 @@ function CleanerControl() {
                     {edit === data.id && (
                     <div className="fixed inset-0 z-50 bg-black/50 w-full rounded-lg p-7 flex flex-col ">
                        
-                       <div className="bg-white flex flex-col mx-auto p-8 rounded-lg">
+                       <div className="bg-white flex flex-col mx-auto p-8 rounded-lg h- overflow-scroll">
                          <div className="flex justify-between items-center">
                           <h1 className="font-medium text-black text-[1rem]">Edit Cleaner Details</h1>
-                        <img alt="cancel icon" className="size-4" src={Cancel} onClick={() => setEdit(!edit)}/>
+                        <img alt="cancel icon" className="size-4 cursor-pointer" src={Cancel} onClick={() => setEdit(!edit)}/>
                          </div>
                         <hr className="my-5 text-[#efefef]"/>
 
@@ -149,7 +162,9 @@ function CleanerControl() {
 
                          <div className="flex flex-col gap-2 mt-3">
                             <label className="text-gray-600 text-[0.9rem] font-medium  font-sans left-0">Photo</label>
-                            <input className="px-3 py-2 border border-[#c9c8c8] rounded-lg" type="file" accept="image/*"/>
+                            <input className="px-3 py-2 border border-[#c9c8c8] rounded-lg" type="file" accept="image/*" onChange={onPick}/>
+                            {preview && <img src={preview} alt="employee photo " width={120} className="block m-10"/>}
+                            {photo && <p>{photo.name} - {Math.round(photo.size/2048)}KB</p>}
                          </div>
 
                          <div className="flex flex-col gap-2 mt-3">

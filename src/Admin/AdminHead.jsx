@@ -1,4 +1,4 @@
-import React, { useState } from "react"; 
+import { useState } from "react"; 
 import Lock from '../assets/icons/lock.png'; 
 import Booking from '../assets/icons/booking.png'; 
 import Person from '../assets/icons/user.png'; 

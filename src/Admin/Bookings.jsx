@@ -1,11 +1,6 @@
-import React, { useState } from "react"; 
+import { useState } from "react"; 
 
 function Bookingss(){
-
-    const [ all, setAll ] = useState(0); 
-    const [ pending, setPending ] = useState(0); 
-    const [ confirmed, setConfirmed ] = useState(0); 
-    const [ completed, setCompleted ] = useState(0); 
 
     const statuses = ["All", "Pending", "Confirmed", "Completed", "Cancelled"]; 
     const [selectedStatus, setSelectedStatus] = useState("All"); 
@@ -68,6 +63,11 @@ function Bookingss(){
             note:"This is a Cancelled section.",
         }, 
     ]
+
+    const all = sampleDatas.length;
+    const pending = sampleDatas.filter((item) => item.status === "Pending").length;
+    const confirmed = sampleDatas.filter((item) => item.status === "Confirmed").length;
+    const completed = sampleDatas.filter((item) => item.status === "Completed").length;
 
     const statusStyle = {
         Pending: {

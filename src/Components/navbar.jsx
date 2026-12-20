@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import language from '../assets/icons/lang.png';
 import logo from '../assets/logo.png';
-import { Link } from "react-router-dom"; 
+import Cancel from '../assets/icons/cancel.png'; 
+import { Link } from "react-router-dom";
+
 
 function Navbar() {
   const [isDropDown, setIsDropDown] = useState(false);
   const [isEng, setIsEng] = useState(true);
   const [ isLogin, setIsLogin ] = useState(false); 
+  const [ signIn, setSignIn ]  = useState(true); 
+  const [ createAccount, setCreateAccount ] = useState(false); 
+  const Townships = [ "Lanmadaw", "Latha", "Panbedan", "Kyauktada", "Botahtaung", "PazunDaung", "Bahan", "Kamayut", "Sanchaung", "Ahlone", "Kyimyindaing", "Hlaing", "Yankin", "Tamwe", "Thingangyun", "Mayangone", "Mingalar Taung Nyunt", "South Okkalapa", "North Okkalapa", "Insein", "Thaketa", "South Dagon", "North Dagon",  ];
 
   const navLinks = [
-    { name: "Services", href: "#services" },
-    { name: "Booking", href: "#booking" },
-    { name: "Contact", href: "#contact" }
+    {name: "Services", to: "/#services", type: "scroll"}, 
+    {name: "Hours", to: "/#hours", type: "scroll"}, 
+    {name: "Booking", to: "/#booking", type: "scroll"}, 
+    {name: "Cleaner", to:"/cleaner", type: "route"},
   ];
 
   return (
@@ -34,13 +40,13 @@ function Navbar() {
         {/* အလယ်: Nav Links (1024px အထက်မှ ပေါ်မယ်) */}
         <div className="hidden lg:flex items-center gap-4">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
-              className="px-3 py-2 rounded-lg font-medium text-[1rem] hover:text-button text-main"
+              to={link.to}
+              className="px-3 py-2 rounded-lg font-medium text-[1rem] hover:text-button text-main cursor-pointer"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -54,12 +60,121 @@ function Navbar() {
             <span>{isEng ? "Eng" : "MM"}</span>
           </button>
 
-          <button className="rounded-sm py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium" onClick={() => setIsLogin(!isLogin)}>
-            <Link to="">
-            {isLogin ? "Login/Register" : "Logout"}
-            </Link>
+          <button className="rounded-sm py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium" onClick={() => {setSignIn(true); 
+                                                                                                                                setCreateAccount(false); 
+                                                                                                                                setIsLogin(true); 
+                                                                                                                                   }}
+            type='button'
+            >
+            Login/Register
           </button>
         </div>
+        <div>
+          {isLogin && (
+           <div className='bg-[#000000]/30 w-full fixed inset-0 z-999  p-4 mx-auto justify-center items-center'>
+
+           <div className="p-4 bg-white rounded-lg mx-auto max-w-[70%] md:max-w-[60%] lg:max-w-[50%] h-[80%] items-center justify-center overflow-scroll "> {/* bg white */}
+               <div className='flex justify-between items-center mt-5'> {/*upper button section  start */}
+                 
+                 
+
+                  <div className='flex justify-start items-center gap-3'>
+                  <button className={`font-bold text-black text-[0.8rem]  px-3 py-2 rounded-lg transition ${signIn ? "bg-[#7a1328] hover:bg-[#7a1328]  font-bold text-white px-3 py-2 rounded-lg text-[0.8rem] transition" : "hover:bg-gray-200 transition"}`} onClick={() => {
+                    setSignIn(true); 
+                    setCreateAccount(false); 
+                  }}>
+                   Sign In
+                 </button>
+
+                 <button className={`font-bold text-black text-[0.8rem]  px-3 py-2 rounded-lg transition  ${createAccount ? "bg-[#7a1328] hover:none  font-bold text-white px-3 py-2 rounded-lg text-[0.8rem] transition" : "hover:bg-gray-200 transition"}`}  onClick={() => {
+                  setCreateAccount(true);
+                  setSignIn(false); 
+                 }}>
+                  Create Account
+                 </button>
+                 </div>
+                 <img className='size-4 cursor-pointer' onClick={() => setIsLogin(false)} src={Cancel}/>
+              </div> {/*upper button section  end */}
+            
+            <hr className='my-5 text-[#bdb8b8] w-full'/>
+
+               <div>
+                {signIn && 
+                <div className='p-5'>
+                  <div className="flex flex-col gap-2  ">
+                    <label className='text-gray-900 text-[0.8rem] font-sans font-bold '>Email Address</label>
+                    <input type="email" placeholder='dawmya@example.com' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  </div>
+
+                  <div className='flex flex-col gap-2 mt-4'>
+                    <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Password</label>
+                    <input type='password' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  </div>
+
+                  <button className="my-10 w-full flex justify-center items-center font-bold text-white rounded-lg py-2 bg-[#872020] hover:bg-[#5e0e1e] transition">
+                    Sign In
+                  </button>
+
+                </div>
+                }
+               </div>
+
+               <div className=''>
+                {createAccount && 
+                <div className='p-5 m'>
+
+                 <div className='flex flex-col gap-2'>{/* full name */}
+                  <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Full Name*</label>
+                  <input type='text' placeholder='Your Name' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  </div> {/* full name */}
+
+                  <div className='grid grid-cols-2 w-fit mt-4  items-center justify-center'> {/* two sections */}
+                    
+                    <div className='gap-2'>
+                      <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Phone/Viber Number*</label>
+                      <input type="tel" placeholder='Your Number' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-[90%]'/>
+                    </div>
+
+                    <div className='gap-2'>
+                      <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Yangon Township*</label>
+                        
+                        <select className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-full'>
+                          {Townships.map((township) => <option key={township} value={township}>{township}</option>)}
+                        </select>
+                    </div>
+                    
+                    
+                  </div> {/* two sections */}
+
+                  <div className='flex flex-col gap-2 mt-4 '> {/* detailed home address start */}
+                     <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Detailed Home Address (Yangon)*</label>
+                     <input type="text" placeholder='Your Address' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                   
+                  </div> {/* detailed home address end */}
+
+                  <div className='flex flex-col gap-2 mt-4 '> {/* email address */}
+                      <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Email Address</label>
+                      <input type="email" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  </div> {/* email address */}
+
+                  <div className='flex flex-col gap-2 mt-4 '> {/* password */}
+                     <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Password</label>
+                     <input type="password" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  </div> {/* password */}
+
+                  <button className="mb-10 mt-5 w-full flex justify-center items-center font-bold text-white rounded-lg py-2 bg-[#872020] hover:bg-[#5e0e1e] transition">
+                    Create Free Account
+                  </button>
+                </div>
+                
+                }
+               </div>
+            
+            
+           </div> {/* bg white */}
+            </div>)}
+        </div>
+
 
         {/* ညာဘက်: Hamburger ခလုတ် (1024px အောက်မှာပဲ ပေါ်မယ်) */}
         <button
@@ -76,14 +191,14 @@ function Navbar() {
       {isDropDown && (
         <div className="lg:hidden bg-white border-t border-gray-200 px-4 py-4 shadow-md flex flex-col gap-3">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={link.to}
               onClick={() => setIsDropDown(false)}
-              className="py-2 font-medium text-[0.9rem] text-main hover:text-button border-b border-gray-100"
+              className="py-2 font-medium text-[0.9rem] text-main hover:text-button border-b border-gray-100 cursor-pointer"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
 
           <div className="flex items-center gap-3 pt-2">
@@ -95,7 +210,14 @@ function Navbar() {
               <span>{isEng ? "Eng" : "MM"}</span>
             </button>
 
-            <button className="flex-1 rounded-sm py-2 bg-main text-white font-sans text-[0.9rem] font-medium">
+            <button className="flex-1 rounded-sm py-2 bg-main text-white font-sans text-[0.9rem] font-medium" type='button'
+            onClick={() => {
+              setSignIn(true); 
+              setCreateAccount(false); 
+              setIsLogin(true); 
+              setIsDropDown(false); 
+            }}
+            >
               Login/Register
             </button>
           </div>
