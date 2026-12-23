@@ -1,35 +1,41 @@
-import { useState } from "react"; 
+import { useEffect, useState } from "react";
 
+export default function Dashboard() {
+  const [count, setCount] = useState(0);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-function Text(){
+  useEffect(() => {
+    const controller = new AbortController();
 
-    const [ phone, setPhone ] = useState(""); 
-    const [ error, setError ] = useState(""); 
-
-    function submitForm(e){
-        e.preventDefault(); 
-        if(phone.trim().length < 3){
-            setError("your number should have 3 words.")
-        }
-        else{
-            setError(""); 
-        }
+    async function loadUser() {
+      try {
+        setLoading(true);
+        const res = await fetch("/api/user", { signal: controller.signal });
+        if (!res.ok) throw new Error("Failed to fetch user");
+        const data = await res.json();
+        setUser(data);
+      } catch (err) {
+        if (err.name !== "AbortError") setError(err.message);
+      } finally {
+        setLoading(false);
+      }
     }
 
-    return(
-        <div>
+    loadUser();
+    return () => controller.abort();
+  }, []);
 
-       <form onSubmit={submitForm}>
-        <label>
-            Number-{phone}
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0987654321" type="tel" />
-        </label>
-        <button type="submit">poz yan</button>
-        {error && <p style={{color: "red"}}>{error}</p>}
-       </form>
+  return (
+    <div>
+      <button onClick={() => setCount((c) => c + 1)}>
+        Count: {count}
+      </button>
 
-        </div>
-    )
+      {loading && <p>Loading...</p>}
+      {error && <p>Error: {error}</p>}
+      {user && <p>User: {user.name}</p>}
+    </div>
+  );
 }
-
-export default Text

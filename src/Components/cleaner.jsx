@@ -58,7 +58,7 @@ function Cleaner({
                       type="button"
                       disabled={isFull}
                       onClick={() => onSelectSlot?.(cleaner.name, slot)}
-                      className={`my-2 px-3 py-2 rounded-lg border border-[#efefef] ${
+                      className={`my-2 px-3 py-2 rounded-lg border border-[#efefef] cursor-pointer transition ${
                         isFull
                           ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                           : isSelected

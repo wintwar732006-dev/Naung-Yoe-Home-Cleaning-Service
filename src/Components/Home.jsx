@@ -4,7 +4,7 @@ import rightArrow from '../assets/icons/rightarrow.png';
 import phone from '../assets/icons/phone.png'; 
 import handphone from '../assets/icons/handphone.png'; 
 import copy from '../assets/icons/copy.png'; 
-
+import Booking from './booking.jsx'; 
 function Home(){
     return(
         <div className="mt-10 gap-5  grid grid-cols-1 md:grid-cols-2">
@@ -17,8 +17,8 @@ function Home(){
               </p>
 
               <div className="flex gap-3 mt-5 font-medium">
-                <button className="px-3 py-3 bg-[#7a1328] border border-[#7a1328] rounded-lg text-white text-[0.7rem]">Book a Cleaner Now <span>&gt;</span></button>
-                <button className="gap-2 border border-gray-400 shadow-sm text-[0.7rem] flex justify-center items-center px-3 py-2 rounded-lg"><img src={booking} alt="booking icon" className="size-4"/> View My Bookings </button>
+                <button  className="px-3 py-3 bg-button hover:bg-hover active:bg-active cursor-pointer border border-[#7a1328] rounded-lg text-white text-[0.7rem]"><a href='#cleaner'>Book a Cleaner Now <span>&gt;</span></a></button>
+                <button className="gap-2 border border-gray-400 shadow-sm text-[0.7rem] flex justify-center items-center px-3 py-2 rounded-lg cursor-pointer bg-white hover:bg-gray-50 active:bg-gray-100"><a href='#booking' className='flex gap-2'><img src={booking} alt="booking icon" className="size-4"/> View My Bookings </a></button>
               </div>
 
 
@@ -65,8 +65,8 @@ function Home(){
               </p>
 
               <div className="mt-7 flex gap-3">
-                <button className="flex gap-2 text-white text-[0.8rem] font-medium px-4 py-2 items-center justify-center rounded-lg bg-[#8e152d] hover:bg-[#5e0e1e]  transition-colors"><img className="size-4" src={handphone}/>Viber</button>
-                <button className=" font-medium px-4 py-2 border border-gray-200 text-gray-800 flex justify-center items-center gap-2 text-[0.8rem] rounded-lg"><img className="size-4" src={copy}/>Copy Number</button>
+                <button className="flex gap-2 text-white text-[0.8rem] font-medium px-4 py-2 items-center justify-center rounded-lg bg-button hover:bg-hover active:bg-active cursor-pointer transition"><img className="size-4" src={handphone}/>Viber</button>
+                <button className=" font-medium px-4 py-2 border border-gray-200 text-gray-800 flex justify-center items-center gap-2 text-[0.8rem] bg-white hover:bg-gray-50 active:bg-gray-100 cursor-pointer transiton rounded-lg"><img className="size-4" src={copy}/>Copy Number</button>
               </div>
 
 

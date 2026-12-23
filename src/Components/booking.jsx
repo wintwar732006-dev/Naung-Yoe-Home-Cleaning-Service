@@ -199,10 +199,10 @@ function Booking({
 
       <button
         type="button"
-        className="mt-3 flex gap-3 justify-center items-center w-full py-3 bg-[#6b0d20] rounded-lg"
+        className="mt-3 flex gap-3 justify-center items-center w-full py-3 bg-[#6b0d20] rounded-lg cursor-pointer hover:bg-[#861229] active:bg-[#54101e]"
       >
         <img className="size-5" src={Send} alt="send icon" />
-        <p className="text-[0.9rem] font-bold text-white font-sans">
+        <p className="text-[0.9rem] font-bold text-white font-sans ">
           Confirm &amp; Send Booking
         </p>
       </button>

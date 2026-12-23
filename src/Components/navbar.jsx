@@ -6,12 +6,41 @@ import { Link } from "react-router-dom";
 
 
 function Navbar() {
-  const [isDropDown, setIsDropDown] = useState(false);
-  const [isEng, setIsEng] = useState(true);
-  const [ isLogin, setIsLogin ] = useState(false); 
-  const [ signIn, setSignIn ]  = useState(true); 
+  const [isDropDown, setIsDropDown]         = useState(false);
+  const [isEng, setIsEng]                   = useState(true);
+  const [ isLogin, setIsLogin ]             = useState(false); 
+  const [ signIn, setSignIn ]               = useState(true); 
   const [ createAccount, setCreateAccount ] = useState(false); 
+
   const Townships = [ "Lanmadaw", "Latha", "Panbedan", "Kyauktada", "Botahtaung", "PazunDaung", "Bahan", "Kamayut", "Sanchaung", "Ahlone", "Kyimyindaing", "Hlaing", "Yankin", "Tamwe", "Thingangyun", "Mayangone", "Mingalar Taung Nyunt", "South Okkalapa", "North Okkalapa", "Insein", "Thaketa", "South Dagon", "North Dagon",  ];
+
+  {/* login state */}
+  const [ name, setName ]                       = useState(""); 
+  const [ number, setNumber ]                   = useState(""); 
+  const [ township, setTownship ]               = useState(""); 
+  const [ detailedAddress, setDetailedAddress ] = useState(""); 
+  const [ email, setEmail ]                     = useState(""); 
+  const [ password, setPassword ]               = useState(""); 
+  const [ error, setError ]                     = useState({}); 
+  const [ done, setDone ]                       = useState(""); 
+
+  function handleSubmit(e){
+    e.preventDefault(); 
+    const errs = {}; 
+    if(name.trim().length < 3) errs.name = "Name should have atleast 3 characters!"; 
+    if(number.length < 9) errs.number = "Number should have atleast 9 numbers!"; 
+    if(!township) errs.township = "Please choose your living township!"; 
+    if(!detailedAddress.includes(number)) errs.detailedAddress = "Please add your house number!";
+    if(!email.includes("@")) errs.email = "Please add an acceptable email!" 
+    if(password.length < 6) errs.password = "Password should have atleast 6 characters."; 
+    setError(errs); 
+    if(Object.keys(errs).length === 0){
+      setDone("Create account successful" + name + "!"); 
+    }
+    else{
+      setDone(""); 
+    }
+  }
 
   const navLinks = [
     {name: "Services", to: "/#services", type: "scroll"}, 
@@ -60,7 +89,7 @@ function Navbar() {
             <span>{isEng ? "Eng" : "MM"}</span>
           </button>
 
-          <button className="rounded-sm py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium" onClick={() => {setSignIn(true); 
+          <button className="rounded-sm bg-button hover:bg-hover active:bg-active py-1.5 px-3 bg-main text-white font-sans text-[0.9rem] font-medium" onClick={() => {setSignIn(true); 
                                                                                                                                 setCreateAccount(false); 
                                                                                                                                 setIsLogin(true); 
                                                                                                                                    }}
@@ -73,7 +102,7 @@ function Navbar() {
           {isLogin && (
            <div className='bg-[#000000]/30 w-full fixed inset-0 z-999  p-4 mx-auto justify-center items-center'>
 
-           <div className="p-4 bg-white rounded-lg mx-auto max-w-[70%] md:max-w-[60%] lg:max-w-[50%] h-[80%] items-center justify-center overflow-scroll "> {/* bg white */}
+           <div className="p-4 bg-white rounded-lg mx-auto max-w-[90%] md:max-w-[60%] lg:max-w-[50%] h-[80%] items-center justify-center overflow-scroll "> {/* bg white */}
                <div className='flex justify-between items-center mt-5'> {/*upper button section  start */}
                  
                  
@@ -121,25 +150,27 @@ function Navbar() {
 
                <div className=''>
                 {createAccount && 
-                <div className='p-5 m'>
+                <form className='p-5 m' onSubmit={handleSubmit}>
 
                  <div className='flex flex-col gap-2'>{/* full name */}
                   <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Full Name*</label>
-                  <input type='text' placeholder='Your Name' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  <input value={name} required onChange={(e) => setName(e.target.value)} type='text' placeholder='Your Name' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                  {error.name && <div className='text-orange-800 font-bold text-[0.8rem] font-mono'>{error.name}</div>}
                   </div> {/* full name */}
 
                   <div className='grid grid-cols-2 w-fit mt-4  items-center justify-center'> {/* two sections */}
                     
                     <div className='gap-2'>
                       <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Phone/Viber Number*</label>
-                      <input type="tel" placeholder='Your Number' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-[90%]'/>
+                      <input required value={number} onChange={(e) => setNumber(e.target.value)} type="tel" placeholder='Your Number' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-[90%]'/>
+                      {error.number && <div className='text-orange-800 font-bold font-mono text-[0.8rem]'>{error.number}</div>}
                     </div>
 
                     <div className='gap-2'>
                       <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Yangon Township*</label>
                         
-                        <select className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-full'>
-                          {Townships.map((township) => <option key={township} value={township}>{township}</option>)}
+                        <select value={township} onChange={(e) => setTownship(e.target.value)} required className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem] w-full'>
+                          {Townships.map((township) => <option  key={township} value={township}>{township}</option>)}
                         </select>
                     </div>
                     
@@ -148,24 +179,27 @@ function Navbar() {
 
                   <div className='flex flex-col gap-2 mt-4 '> {/* detailed home address start */}
                      <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Detailed Home Address (Yangon)*</label>
-                     <input type="text" placeholder='Your Address' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
-                   
+                     <input required value={detailedAddress} onChange={(e) => setDetailedAddress(e.target.value)} type="text" placeholder='Your Address' className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                     {error.detailedAddress && <div className='text-[0.8rem] font-bold font-mono text-orange-800'>{error.detailedAddress}</div>}
                   </div> {/* detailed home address end */}
 
                   <div className='flex flex-col gap-2 mt-4 '> {/* email address */}
                       <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Email Address</label>
-                      <input type="email" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                      <input required value={email} onChange={(e) => setEmail(e.target.value)} type="email" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                      {error.email && <div className='text-orange-800 font-mono font-bold text-[0.8rem]'>{error.email}</div>}
                   </div> {/* email address */}
 
                   <div className='flex flex-col gap-2 mt-4 '> {/* password */}
                      <label className='text-gray-900 text-[0.8rem] font-sans font-bold ' >Password</label>
-                     <input type="password" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                     <input required value={password} onChange={(e) => setPassword(e.target.value)} type="password" className='border border-[#d1cccc] rounded-lg px-3 py-2 placeholder:text-[0.9rem]'/>
+                     {error.password && <div className='font-mono font-bold text-[0.8rem] text-orange-800'>{error.password}</div>}
                   </div> {/* password */}
 
-                  <button className="mb-10 mt-5 w-full flex justify-center items-center font-bold text-white rounded-lg py-2 bg-[#872020] hover:bg-[#5e0e1e] transition">
+                  <button type='submit' className="mb-10 mt-5 w-full flex justify-center items-center font-bold text-white rounded-lg py-2 bg-[#872020] hover:bg-[#5e0e1e] transition">
                     Create Free Account
                   </button>
-                </div>
+                  {done && <p>{done}</p>}
+                </form>
                 
                 }
                </div>
@@ -182,7 +216,7 @@ function Navbar() {
           className="lg:hidden p-2 text-2xl text-main shrink-0"
           aria-label="Toggle Menu"
         >
-          {isDropDown ? <span>&times;</span> : <span>&#9776;</span>}
+          {isDropDown ? <span className='cursor-pointer'>&times;</span> : <span className='cursor-pointer'>&#9776;</span>}
         </button>
 
       </div>
@@ -210,7 +244,7 @@ function Navbar() {
               <span>{isEng ? "Eng" : "MM"}</span>
             </button>
 
-            <button className="flex-1 rounded-sm py-2 bg-main text-white font-sans text-[0.9rem] font-medium" type='button'
+            <button className="flex-1 rounded-sm py-2 bg-button hover:bg-hover active:bg-active text-white font-sans text-[0.9rem] font-medium" type='button'
             onClick={() => {
               setSignIn(true); 
               setCreateAccount(false); 
