@@ -3,54 +3,55 @@ import Myintkyi from "../assets/myintkyi.png";
 import Yuyukhaing from "../assets/yuyukhaing.png";
 import Zarchioo from "../assets/zarchioo.png";
 
-
-export const defaultCleanersData = [
+export const defaultCleanersData =
+    
+[
   {
     id: 1,
-    name: "Ma Myint Kyi",
+    name: "CleanerData.1.name",
     image: Myintkyi,
     isFull: false,
-    slots: [
-      "9:00 AM - 12:00 PM",
-      "01:00 PM - 04:00 PM",
-      "8:30 AM - 12:30 PM",
-      "1:30 PM - 5:30 PM",
+    slotKeys: [
+      "CleanerData.1.1slots1",
+      "CleanerData.1.1slots2",
+      "CleanerData.1.1slots3",
+      "CleanerData.1.1slots4",
     ],
   },
   {
     id: 2,
-    name: "Ma Nway Yu Ya San",
+    name: "CleanerData.2.name",
     image: Nwayyuyasan,
     isFull: true,
-    slots: [
-      "9:00 AM - 12:00 PM",
-      "01:00 PM - 04:00 PM",
-      "8:30 AM - 12:30 PM",
-      "1:30 PM - 5:30 PM",
+    slotKeys: [
+      "CleanerData.2.2slots1",
+      "CleanerData.2.2slots2",
+      "CleanerData.2.2slots3",
+      "CleanerData.2.2slots4",
     ],
   },
   {
     id: 3,
-    name: "Ma Yu Yu Khaing",
+    name: "CleanerData.3.name",
     image: Yuyukhaing,
     isFull: false,
-    slots: [
-      "9:00 AM - 12:00 PM",
-      "01:00 PM - 04:00 PM",
-      "8:30 AM - 12:30 PM",
-      "1:30 PM - 5:30 PM",
+    slotKeys: [
+      "CleanerData.3.3slots1",
+      "CleanerData.3.3slots2",
+      "CleanerData.3.3slots3",
+      "CleanerData.3.3slots4",
     ],
   },
   {
     id: 4,
-    name: "Ma Zar Chi Oo",
+    name: "CleanerData.4.name",
     image: Zarchioo,
     isFull: true,
-    slots: [
-      "9:00 AM - 12:00 PM",
-      "01:00 PM - 04:00 PM",
-      "8:30 AM - 12:30 PM",
-      "1:30 PM - 5:30 PM",
+    slotKeys: [
+      "CleanerData.4.4slots1",
+      "CleanerData.4.4slots2",
+      "CleanerData.4.4slots3",
+      "CleanerData.4.4slots4",
     ],
   },
 ];

@@ -1,5 +1,5 @@
 import { defaultCleanersData } from '../Data/cleanerData.jsx'
-
+import { useTranslation } from 'react-i18next'
 
 function Cleaner({
   cleaners = defaultCleanersData,
@@ -7,10 +7,12 @@ function Cleaner({
   selectedTimeSlot,
   onSelectSlot,
 }) {
+
+  const { t } = useTranslation();
   return (
     <div className="px-3 py-4 bg-white border border-[#efefef] rounded-xl shadow-sm mt-5">
       <h5 className="font-bold text-[1rem] font-sans">
-        Active Cleaners & Live Slots
+        {t("Cleaner.cleanerHead")}
       </h5>
       <hr className="text-[#efefef] my-5" />
 
@@ -31,7 +33,7 @@ function Cleaner({
                     alt={cleaner.name}
                   />
                   <h4 className="font-bold text-[1.1rem] font-sans text-[#7a1328]">
-                    {cleaner.name}
+                   {t(`CleanerData.${cleaner.id}.name`)}
                   </h4>
                 </div>
 
@@ -47,26 +49,26 @@ function Cleaner({
               </div>
 
               <div className="flex flex-col text-start">
-                {cleaner.slots.map((slot) => {
+                {cleaner.slotKeys.map((slotKey) => {
                   const isSelected =
-                    selectedCleaner === cleaner.name &&
-                    selectedTimeSlot === slot;
+                    selectedCleaner === t(`CleanerData.${cleaner.id}.name`) &&
+                    selectedTimeSlot === slotKey;
 
                   return (
                     <button
-                      key={slot}
+                      key={slotKey}
                       type="button"
                       disabled={isFull}
-                      onClick={() => onSelectSlot?.(cleaner.name, slot)}
+                      onClick={() => onSelectSlot?.(t(`CleanerData.${cleaner.id}.name`), slotKey)}
                       className={`my-2 px-3 py-2 rounded-lg border border-[#efefef] cursor-pointer transition ${
                         isFull
                           ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                           : isSelected
-                          ? "bg-main text-white border-main"
+                          ? "bg-hover text-white border-main"
                           : "bg-white border-gray-300 text-gray-700 hover:border-main hover:text-main font-medium"
                       }`}
                     >
-                      {slot}
+                      {t(slotKey)}
                     </button>
                   );
                 })}

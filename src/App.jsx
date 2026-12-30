@@ -7,7 +7,6 @@ import Hours from "./Components/hours.jsx";
 import Order from "./Components/order.jsx";
 import Cleaner from "./Components/cleaner.jsx";
 import Footer from "./Components/footer.jsx";
-import Text from "./Components/test.jsx";
 import Adminhead from "./Admin/AdminHead.jsx";
 
 import { useLayoutEffect } from "react";
@@ -38,7 +37,6 @@ function UserSite() {
       <Navbar />
       <Outlet />
       <Footer />
-      <Text />
     </>
   );
 }

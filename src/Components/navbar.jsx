@@ -3,11 +3,22 @@ import language from '../assets/icons/lang.png';
 import logo from '../assets/logo.png';
 import Cancel from '../assets/icons/cancel.png'; 
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
 
 
 function Navbar() {
+  const { t, i18n } = useTranslation();
+  const isEng = i18n.language === "en";
+
+  const handleToggleLanguage = () => {
+    const nextLang = isEng ? "my" : "en";
+    i18n.changeLanguage(nextLang);
+    localStorage.setItem("lang", nextLang);
+  }
+
   const [isDropDown, setIsDropDown]         = useState(false);
-  const [isEng, setIsEng]                   = useState(true);
+
   const [ isLogin, setIsLogin ]             = useState(false); 
   const [ signIn, setSignIn ]               = useState(true); 
   const [ createAccount, setCreateAccount ] = useState(false); 
@@ -43,10 +54,10 @@ function Navbar() {
   }
 
   const navLinks = [
-    {name: "Services", to: "/#services", type: "scroll"}, 
-    {name: "Hours", to: "/#hours", type: "scroll"}, 
-    {name: "Booking", to: "/#booking", type: "scroll"}, 
-    {name: "Cleaner", to:"/cleaner", type: "route"},
+    {label: "services", to: "/#services", type: "scroll"},
+    {label: "hours", to: "/#hours", type: "scroll"},
+    {label: "booking", to: "/#booking", type: "scroll"},
+    {label: "cleaner", to:"/cleaner", type: "route"},
   ];
 
   return (
@@ -58,10 +69,10 @@ function Navbar() {
           <img src={logo} alt="Naung Yoe Logo" className="size-10 sm:size-12 object-contain shrink-0" />
           <div>
             <h1 className="text-[0.8rem] sm:text-[0.95rem] font-bold font-sans text-main leading-tight">
-              Naung Yoe Home Cleaning Services
+              {t("navbar.name of business")}
             </h1>
             <h3 className="font-bold text-[0.65rem] sm:text-[0.8rem] font-sans text-gray-700">
-              Yangon Only | Phone/Viber - 09755803598
+              {t("navbar.location and phone")}
             </h3>
           </div>
         </div>
@@ -70,11 +81,11 @@ function Navbar() {
         <div className="hidden lg:flex items-center gap-4">
           {navLinks.map((link) => (
             <Link
-              key={link.name}
+              key={link.label}
               to={link.to}
               className="px-3 py-2 rounded-lg font-medium text-[1rem] hover:text-button text-main cursor-pointer"
             >
-              {link.name}
+              {t(`navbar.${link.label}`)}
             </Link>
           ))}
         </div>
@@ -82,7 +93,7 @@ function Navbar() {
         {/* ညာဘက်: Eng + Login/Register (1024px အထက်မှ ပေါ်မယ်) */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <button
-            onClick={() => setIsEng(!isEng)}
+            onClick={handleToggleLanguage}
             className="flex items-center justify-center gap-1 border border-main rounded-sm py-1 px-2.5 shadow-sm font-medium text-[0.9rem]"
           >
             <img src={language} alt="language switch icon" className="w-4" />
@@ -95,7 +106,7 @@ function Navbar() {
                                                                                                                                    }}
             type='button'
             >
-            Login/Register
+            {t("navbar.login and register")}
           </button>
         </div>
         <div>
@@ -226,18 +237,18 @@ function Navbar() {
         <div className="lg:hidden bg-white border-t border-gray-200 px-4 py-4 shadow-md flex flex-col gap-3">
           {navLinks.map((link) => (
             <Link
-              key={link.name}
+              key={link.label}
               to={link.to}
               onClick={() => setIsDropDown(false)}
               className="py-2 font-medium text-[0.9rem] text-main hover:text-button border-b border-gray-100 cursor-pointer"
             >
-              {link.name}
+              {t(`navbar.${link.label}`)}
             </Link>
           ))}
 
           <div className="flex items-center gap-3 pt-2">
             <button
-              onClick={() => setIsEng(!isEng)}
+              onClick={handleToggleLanguage}
               className="flex-1 flex items-center justify-center gap-1.5 border border-main rounded-sm py-2 font-medium text-[0.9rem]"
             >
               <img src={language} alt="language switch icon" className="w-4" />
@@ -252,7 +263,7 @@ function Navbar() {
               setIsDropDown(false); 
             }}
             >
-              Login/Register
+              {t("navbar.login and register")}
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import Calendar from "../assets/icons/calendar.png";
+import { useTranslation } from 'react-i18next'; 
 
 const packages = [
   { id: "3h", label: "3 Hours Service", price: 20000 },
@@ -10,18 +11,20 @@ function Schedule({
   onSelectDate,
   selectedPackage,
   onSelectPackage,
-}) {
+}) 
+   
+{
+  const { t } = useTranslation();
   return (
     <div className="mt-5">
       <h3 className="font-mono font-bold space-x-2 text-[#8b1328]">
-        03 / LIVE SCHEDULE & BOOKING
+        {t("Schedule.Head")}
       </h3>
       <h1 className="text-[2rem] text-[#680606] sm:text-[3rem] font-black">
-        Choose Date, Package & Cleaner
+        {t("Schedule.Banner")}
       </h1>
       <p className="text-gray font-sans text-[0.8rem] sm:text-[0.9rem] text-gray-500 font-medium">
-        Pick your preferred date and service duration first to view live
-        available slots for each cleaner.
+        {t("Schedule.Para")}
       </p>
 
       {/* parent two cards */}
@@ -29,7 +32,7 @@ function Schedule({
         {/* First: Date */}
         <div className="w-full">
           <h5 className="font-bold tracking-wide text-[0.8rem] text-gray-700">
-            PREFERRED DATE
+            {t("Schedule.preferredDate")}
           </h5>
           <div className="gap-3 border border-[#efefef] rounded-xl w-full mt-3 flex items-center p-3">
             <img src={Calendar} alt="calendar icon" className="w-4" />
@@ -45,7 +48,7 @@ function Schedule({
         {/* Second: Service Package */}
         <div className="w-full">
           <h5 className="font-bold tracking-wide text-[0.8rem] text-gray-700">
-            SERVICE PACKAGE (SYNCS WITH SLOTS)
+            {t("2ndCardHead")}
           </h5>
           <div className="w-full gap-4 grid grid-cols-2 mt-3">
             {packages.map((pkg) => {
