@@ -6,6 +6,7 @@ import Setting from '../assets/icons/setting.png';
 import Bookingss from './Bookings.jsx'; 
 import CleanerControl  from "./CleanerControl.jsx";
 import TelegramSection  from "./Telegram.jsx";
+import User from './User.jsx'
 
 function Adminhead(){
     const [ active, setActive ] = useState("Bookings")
@@ -38,6 +39,10 @@ function Adminhead(){
                     <p className="font-medium text-[0.8rem]">Telegram Bot & Logs</p>
                 </button>
 
+                <button className={`flex gap-1 items-center px-3.5 py-2 rounded-lg transition ${active === "user" ? "bg-[#7a1328] text-white" : "text-gray-700 hover:bg-gray-100"}`} type="button" onClick={() => setActive("user")}>
+                    <p className="font-medium text-[0.8rem]">Users Data</p>
+                </button>
+
              </div>
 
         </div>
@@ -46,6 +51,8 @@ function Adminhead(){
               <div>{active === "Bookings" && <Bookingss/>}</div>
               <div>{active === "cleaners" && <CleanerControl/>}</div>
               <div>{active === "telegram" && <TelegramSection/>}</div>
+              <div>{active === "user" && <User/>}</div>
+
 
              </div>
         </div>

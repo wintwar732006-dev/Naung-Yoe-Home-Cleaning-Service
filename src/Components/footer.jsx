@@ -1,21 +1,24 @@
-function Footer(){
-    return(
-                 <div className=" mt-25 bg-white border-t border-[#efefef] shadow-sm px-4 py-6">
+import { useTranslation } from 'react-i18next';
 
-       <div className="flex justify-between">
+function Footer(){
+    const { t } = useTranslation();
+    return(
+        <footer className="mt-25 bg-white border-t border-[#efefef] shadow-sm px-4 py-6">
+
+       <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
 
                <p className="text-[0.8rem] text-gray-800">
-                Naung Yoe Home Cleaning Services - Yangon Only • 3 Hours 20,000 MMK / 4 Hours 25,000 MMK
+                {t("Footer.summary")}
                </p>
 
-               <p className="font-bold text-[0.8rem] px-4">Phone & Viber: 09755803598</p>
+               <p className="font-bold text-[0.8rem] px-4">{t("Footer.phone")}</p>
 
         </div>
 
         <p className="text-[0.8rem] text-gray-800">
-            ©{new Date().getFullYear()} Naung Yoe Home Cleaning Services. All rights reserved.
+            {t("Footer.copyright", { year: new Date().getFullYear() })}
         </p>
-       </div>
+       </footer>
     )
 }
 

@@ -2,7 +2,6 @@
 @custom-variant hover (&:hover); 
 
 @theme{
-  --color-button: #6b0d20; 
-  --color-hover: #861229; 
-  --color-active: #54101e; 
+  --color-main: #960a09; 
+  --color-button: #c11d1c; 
 }

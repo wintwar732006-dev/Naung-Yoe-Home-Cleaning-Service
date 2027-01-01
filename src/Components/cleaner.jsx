@@ -30,20 +30,20 @@ function Cleaner({
                   <img
                     className="size-50 rounded-full my-3 mx-auto border-2 border-[#7a1328]"
                     src={cleaner.image}
-                    alt={cleaner.name}
+                    alt={t(cleaner.name)}
                   />
                   <h4 className="font-bold text-[1.1rem] font-sans text-[#7a1328]">
-                   {t(`CleanerData.${cleaner.id}.name`)}
+                   {t(cleaner.name)}
                   </h4>
                 </div>
 
                 {isFull ? (
                   <span className="bg-red-300 px-2 py-1 rounded-full text-[0.8rem] text-red-700 font-bold my-3 inline-block">
-                    Full
+                    {t("Cleaner.full")}
                   </span>
                 ) : (
                   <span className="my-3 bg-green-300 px-2 py-1 rounded-full text-[0.8rem] text-green-700 font-bold inline-block">
-                    Available
+                    {t("Cleaner.available")}
                   </span>
                 )}
               </div>
@@ -51,7 +51,7 @@ function Cleaner({
               <div className="flex flex-col text-start">
                 {cleaner.slotKeys.map((slotKey) => {
                   const isSelected =
-                    selectedCleaner === t(`CleanerData.${cleaner.id}.name`) &&
+                    selectedCleaner === cleaner.name &&
                     selectedTimeSlot === slotKey;
 
                   return (
@@ -59,7 +59,7 @@ function Cleaner({
                       key={slotKey}
                       type="button"
                       disabled={isFull}
-                      onClick={() => onSelectSlot?.(t(`CleanerData.${cleaner.id}.name`), slotKey)}
+                      onClick={() => onSelectSlot?.(cleaner.name, slotKey)}
                       className={`my-2 px-3 py-2 rounded-lg border border-[#efefef] cursor-pointer transition ${
                         isFull
                           ? "bg-gray-100 text-gray-400 cursor-not-allowed"

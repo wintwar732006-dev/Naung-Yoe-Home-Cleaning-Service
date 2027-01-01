@@ -1,10 +1,38 @@
 import { useState } from "react"; 
+import { supabase } from "../supabaseClient";
 
 function Bookingss(){
 
     const statuses = ["All", "Pending", "Confirmed", "Completed", "Cancelled"]; 
     const [selectedStatus, setSelectedStatus] = useState("All"); 
+    const [bookings, setBookings ] = useState([]); 
+    const [ activeStatus, setActiveStatus ] = useState("All"); 
+    const [ loading, setLoading ] = useState(true); 
 
+    const fetchBookings = async () => {
+        setLoading(true); 
+        const { data, error } = await supabase
+        .from("bookings")
+        .select("*")
+        .order("created_at", {ascending: false}); 
+
+    if(!error) setBookings(data || []); 
+    setLoading(false); 
+    }; 
+
+    //   useEffect(() => {
+    //      fetchBookings(); 
+    //      }, []); 
+
+    const counts = {
+        All: bookings.length, 
+        Pending: bookings.filter((b) => b.status === "Pending").length, 
+        Confirmed: bookings.filter((b) => b.status === "Confirmes").length, 
+        Completed: bookings.filter((b) => b.status === "Completed").length, 
+        Cancelled: bookings.filter((b) => b.status === "Cancelled").length,
+    }; 
+
+    const filteredBooking = activeStatus === "All" ? bookings : bookings.filter((b) => b.status === activeStatus);  
     const sampleDatas = [
         {
             id: "1", 
@@ -88,10 +116,23 @@ function Bookingss(){
 
     const filteredBookings = selectedStatus === "All" ? sampleDatas : sampleDatas.filter((item) => item.status === selectedStatus); 
 
+    const handleStatusChange = async (id, nextStatus) => {
+        const {error} = await supabase
+        .from("bookings")
+        .update({ status: nextStatus })
+        .eq (" id " , id); 
+
+        if(!error) {
+            setBookings((prev) => 
+            prev.map((b) => (b.id === id ? {...b, status: nextStatus} : b))
+        );
+        }
+    }; 
+
     return(
         <div>
 
-            <div className="px-4 grid grid-cols-2  md:grid-cols-4 *:bg-white *:border *:rounded-xl *:w-full gap-3 *:p-3">
+             <div className="px-4 grid grid-cols-2  md:grid-cols-4 *:bg-white *:border *:rounded-xl *:w-full gap-3 *:p-3">
                 <div  className="border-[#efefef] shadow-sm shadow-[#efefef]">
              <p className="font-medium text-[0.9rem] text-[#6b7294]">All</p>
              <h1 className="font-black text-[2rem] text-black">{all}</h1>
@@ -134,7 +175,7 @@ function Bookingss(){
 
             </div>
 
-        <div>
+        {/* <div>
            {filteredBookings.map((data) => {
 
            
@@ -166,7 +207,47 @@ function Bookingss(){
             </div>
            ); 
         })}
-        </div>
+        </div>  */}
+
+        {filteredBookings.map((b, index) => (
+  <div key={b.id} className="rounded-lg border p-4 space-y-1.5 bg-white">
+    {/* Top line */}
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span>{index + 1}</span>
+      <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">
+        {b.status}
+      </span>
+      <span className="font-semibold text-main">
+        {b.service_label}•{b.price_mmk}
+      </span>
+    </div>
+
+    <div className="text-base font-bold">
+      {b.cleaner_name || "Unassigned"} • {b.booking_date || "-"} {b.time_slot || ""}
+    </div>
+
+    <div className="text-sm text-gray-700">
+      {b.customer_name} {b.phone}---{b.address}, {b.township}
+    </div>
+
+    {b.note && (
+      <p className="text-sm italic text-gray-600">Note: {b.note}</p>
+    )}
+
+    <select
+    value={b.status}
+    onChange={(e) => handleStatusChange(b.id, e.target.value)}
+    className="border rounded px-2 py-1 text-sm"
+    >
+        <option value="Pending"> Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+  </div>
+
+  
+))}
 
         </div>
     )

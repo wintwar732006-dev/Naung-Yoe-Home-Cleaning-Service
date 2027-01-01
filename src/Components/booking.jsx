@@ -2,6 +2,7 @@ import { useState } from "react";
 import Payment from "../assets/payment.png";
 import Send from "../assets/send.png";
 import { useTranslation } from 'react-i18next'; 
+import { supabase } from "../supabaseClient";
 
 function Booking({
   cleaner,
@@ -14,12 +15,77 @@ function Booking({
   const { t } = useTranslation();
 
   const [isSignedIn, setIsSignedIn] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [township, setTownship] = useState("");
+  const [detailedAddress, setDetailedAddress] = useState("");
+  const [saveToAccount, setSaveToAccount] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [proofImage, setProofImage] = useState(null);
+  const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   function handleToggleAuth() {
     setIsSignedIn(!isSignedIn);
   }
 
   const hasCleanerAndSlot = cleaner && timeSlot;
+
+  const handleBookingSubmit = async (e) => {
+    e.preventDefault(); 
+    setSubmitError(""); 
+    if (!fullName.trim() || !phone.trim() || !township || !detailedAddress.trim()) {
+      setSubmitError(t("Booking.requiredDetailsError"));
+      return;
+    }
+    setSubmitting(true); 
+
+    const {
+      data: {user}, 
+    } = await supabase.auth.getUser(); 
+
+    const { error } = await supabase.from("bookings").insert([
+      {
+        user_id: user?.id ?? null, 
+        customer_name: fullName.trim(), 
+        phone: phone.trim(), 
+        township, 
+        address: detailedAddress.trim(), 
+        cleaner_name: cleaner ? t(cleaner) : null, 
+        service_label: packageName || "3 Hours", 
+        price_mmk: totalPrice ?? 20000, 
+        booking_date: date || null, 
+        time_slot: timeSlot || null, 
+        note: notes.trim(), 
+        status: "Pending",
+      }
+    ])
+
+    if(error){
+      setSubmitError(error.message); 
+      setSubmitting(false); 
+      return; 
+    }
+    if (saveToAccount && user){
+      await supabase
+      .from("profiles")
+      .update({
+        full_name: fullName.trim(), 
+        phone: phone.trim(), 
+        township, 
+        address: detailedAddress.trim(), 
+      })
+      .eq("id", user.id); 
+    }
+    setSubmitting(false); 
+    setFullName("");
+    setPhone("");
+    setTownship("");
+    setDetailedAddress("");
+    setSaveToAccount(false);
+    setNotes(""); 
+    setProofImage(null);
+  }
 
   return (
     <div className="rounded-lg bg-white border-2 py-7 px-5 border-[#8b0015] mt-5 md:max-w-[50%] max-w-[90%] sm:max-w-[70%] mx-auto">
@@ -59,12 +125,12 @@ function Booking({
           {hasCleanerAndSlot
             ? `${t(cleaner)} — ${t(timeSlot)}`
             : cleaner
-            ? `${t(cleaner)} (Please select a time slot)`
-            : "Please select an available time slot on the left."}
+            ? `${t(cleaner)} (${t("Booking.pleaseSelectSlot")})`
+            : t("Booking.availableSlotHint")}
         </p>
       </div>
 
-      <div>
+      <form id="booking-form" onSubmit={handleBookingSubmit}>
         {/* input section */}
         <div className="flex flex-col gap-1 mt-2">
           <label className="font-extrabold text-[#8b0015] text-[0.8rem] font-sans">
@@ -74,6 +140,9 @@ function Booking({
             className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none"
             placeholder={t("Booking.fNP")}
             type="text"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
           />
         </div>
 
@@ -85,6 +154,9 @@ function Booking({
             className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none"
             type="tel"
             placeholder={t("Booking.PandVBP")}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            required
           />
         </div>
 
@@ -92,33 +164,39 @@ function Booking({
           <label className="font-extrabold text-[#8b0015] text-[0.8rem] font-sans">
             {t("Booking.yangonTownship")}
           </label>
-          <select className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none">
-            <option>{t("Booking.LMT")}</option>
-            <option>{t("Booking.L")}</option>
-            <option>{t("Booking.PBD")}</option>
-            <option>{t("Booking.KT")}</option>
-            <option>{t("Booking.BTH")}</option>
-            <option>{t("Booking.PZD")}</option>
-            <option>{t("Booking.B")}</option>
-            <option>{t("Booking.K")}</option>
-            <option>{t("Booking.SC")}</option>
-            <option>{t("Booking.A")}</option>
-            <option>{t("Booking.KMD")}</option>
-            <option>{t("Booking.H")}</option>
-            <option>{t("Booking.Y")}</option>
-            <option>{t("Booking.T")}</option>
-            <option>{t("Booking.TGY")}</option>
-            <option>{t("Booking.M")}</option>
-            <option>{t("Booking.D")}</option>
-            <option>{t("Booking.MTN")}</option>
-            <option>{t("Booking.SO")}</option>
-            <option>{t("Booking.NO")}</option>
-            <option>{t("Booking.I")}</option>
-            <option>{t("Booking.TKT")}</option>
-            <option>{t("Booking.ED")}</option>
-            <option>{t("Booking.ND")}</option>
-            <option>{t("Booking.SD")}</option>
-            <option>{t("Booking.HTY")}</option>
+          <select
+            value={township}
+            onChange={(e) => setTownship(e.target.value)}
+            required
+            className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none"
+          >
+            <option value="">{t("Booking.selectTownship")}</option>
+            <option value="Lanmadaw">{t("Booking.LMT")}</option>
+            <option value="Latha">{t("Booking.L")}</option>
+            <option value="Panbedan">{t("Booking.PBD")}</option>
+            <option value="Kyauktada">{t("Booking.KT")}</option>
+            <option value="Botahtaung">{t("Booking.BTH")}</option>
+            <option value="PazunDaung">{t("Booking.PZD")}</option>
+            <option value="Bahan">{t("Booking.B")}</option>
+            <option value="Kamayut">{t("Booking.K")}</option>
+            <option value="Sanchaung">{t("Booking.SC")}</option>
+            <option value="Ahlone">{t("Booking.A")}</option>
+            <option value="Kyimyindaing">{t("Booking.KMD")}</option>
+            <option value="Hlaing">{t("Booking.H")}</option>
+            <option value="Yankin">{t("Booking.Y")}</option>
+            <option value="Tamwe">{t("Booking.T")}</option>
+            <option value="Thingangyun">{t("Booking.TGY")}</option>
+            <option value="Mayangone">{t("Booking.M")}</option>
+            <option value="Mingalar Taung Nyunt">{t("Booking.D")}</option>
+            <option value="Mayangone">{t("Booking.MTN")}</option>
+            <option value="South Okkalapa">{t("Booking.SO")}</option>
+            <option value="North Okkalapa">{t("Booking.NO")}</option>
+            <option value="Insein">{t("Booking.I")}</option>
+            <option value="Thaketa">{t("Booking.TKT")}</option>
+            <option value="East Dagon">{t("Booking.ED")}</option>
+            <option value="North Dagon">{t("Booking.ND")}</option>
+            <option value="South Dagon">{t("Booking.SD")}</option>
+            <option value="Hlaingtharyar">{t("Booking.HTY")}</option>
           </select>
         </div>
 
@@ -130,11 +208,35 @@ function Booking({
             className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none"
             type="text"
             placeholder={t("Booking.AddressP")}
+            value={detailedAddress}
+            onChange={(e) => setDetailedAddress(e.target.value)}
+            required
           />
         </div>
 
+        <div className="flex flex-col gap-1 mt-2">
+          <label className="font-extrabold text-[#8b0015] text-[0.8rem] font-sans">
+            {t("Booking.image")}
+          </label>
+          <input
+            className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 text-[0.8rem] font-sans file:mr-3 file:rounded-md file:border-0 file:bg-[#8b0015] file:px-3 file:py-1 file:text-white"
+            type="file"
+            accept="image/*"
+            onChange={(e) => setProofImage(e.target.files?.[0] || null)}
+          />
+          {proofImage && (
+            <p className="text-[0.75rem] text-gray-600">
+              {proofImage.name}
+            </p>
+          )}
+        </div>
+
         <div className="flex gap-2 my-5">
-          <input type="checkbox" />
+          <input
+            type="checkbox"
+            checked={saveToAccount}
+            onChange={(e) => setSaveToAccount(e.target.checked)}
+          />
           <p className="text-[0.7rem]">
             {t("Booking.CheckBox")}
           </p>
@@ -148,9 +250,16 @@ function Booking({
             className="border-2 border-[#000000]/50 rounded-lg py-2 px-2 placeholder:text-[0.8rem] font-sans focus:border-red-500/50 focus:outline-none"
             type="text"
             placeholder={t("Booking.noteOptionalP")}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
           />
         </div>
-      </div>
+        {submitError && (
+          <p className="mt-3 text-[0.8rem] font-bold text-red-700">
+            {submitError}
+          </p>
+        )}
+      </form>
 
       {/* order summary */}
       <div className="bg-[#faf8f8] border-gray-700 rounded-lg p-4 flex flex-col gap-2 mt-5">
@@ -204,12 +313,14 @@ function Booking({
       </div>
 
       <button
-        type="button"
+        type="submit"
+        form="booking-form"
+        disabled={submitting}
         className="mt-3 flex gap-3 justify-center items-center w-full py-3 bg-button rounded-lg cursor-pointer hover:bg-hover active:bg-active"
       >
         <img className="size-5" src={Send} alt="send icon" />
         <p className="text-[0.9rem] font-bold text-white font-sans ">
-          {t("Booking.confirm")}
+          {submitting ? t("Booking.sending") : t("Booking.confirm")}
         </p>
       </button>
     </div>

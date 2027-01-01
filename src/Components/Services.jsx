@@ -4,16 +4,15 @@ import kitchen from '../assets/icons/kitchen.png';
 import bath from '../assets/icons/bath.png'; 
 import bed from '../assets/icons/bed.png'; 
 import laundry from '../assets/icons/laundry.png'; 
-import { useTranslation } from "react-i18next"; 
+import { useTranslation } from 'react-i18next';
+
 
 
 
 
 
 function Services(){
-
-    const {t} = useTranslation(); 
-
+    const { t } = useTranslation();
     return(
         <div className="mt-5 ">
 

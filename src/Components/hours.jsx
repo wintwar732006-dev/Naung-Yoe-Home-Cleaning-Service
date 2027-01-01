@@ -1,17 +1,13 @@
 import True from '../assets/icons/true.png'; 
-import { useTranslation } from 'react-i18next'; 
-
-
+import { useTranslation } from 'react-i18next';
 
 function Hours(){
-
-    const { t } = useTranslation(); 
-
+    const { t } = useTranslation();
     return(
         <div className="mt-10">
 
             <h3 className="font-mono font-bold space-x-2 text-[#8b1328]">
-               {t("Hours.Head")}
+                {t("Hours.Head")}
             </h3>
             <h1 className="text-[2rem] text-[#680606] sm:text-[3rem] font-black ">
                 {t("Hours.Banner")}

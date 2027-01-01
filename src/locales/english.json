@@ -6,7 +6,8 @@
         "services": "Services",
         "hours": "Hours",
         "booking": "Booking",
-        "cleaner": "Cleaner"
+        "cleaner": "Cleaner",
+        "contact": "Contact"
     }, 
     "Home": {
         "first lable": "YANGON TRUSTED FEMALE CLEANERS", 
@@ -129,11 +130,24 @@
         "paymentText" : "Pay after service completin via KBZ Pay or Wave Pay.", 
         "confirm" : "Confirm and Send Booking",
         "notSelected" : "Not Selected", 
-        "notCalculated" : "Not Calculated"
+        "notCalculated" : "Not Calculated",
+        "selectTownship": "Select Township",
+        "image": "Image",
+        "pleaseSelectSlot": "Please select a time slot",
+        "availableSlotHint": "Please select an available time slot on the left.",
+        "sending": "Sending...",
+        "requiredDetailsError": "Please complete all required booking details."
 
     },
     "Cleaner": {
-        "cleanerHead" : "Active Cleaners & Live Slots"
+        "cleanerHead" : "Active Cleaners & Live Slots",
+        "full": "Full",
+        "available": "Available"
+    },
+    "Footer": {
+        "summary": "Naung Yoe Home Cleaning Services - Yangon Only • 3 Hours 20,000 MMK / 4 Hours 25,000 MMK",
+        "phone": "Phone & Viber: 09755803598",
+        "copyright": "©{{year}} Naung Yoe Home Cleaning Services. All rights reserved."
     },
     "CleanerData" : {
       "1" : {
